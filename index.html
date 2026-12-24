@@ -67,19 +67,15 @@
   </section>
 
   <section class="card">
-    <h2>Spending (per month)</h2>
-    <p class="note">Enter yearly amounts in the rows marked "yearly". They are divided by 12.</p>
+    <h2>Spending</h2>
+    <p class="note">Enter each amount and choose how often it is paid. Amounts are converted to a monthly average.</p>
     <div id="expenseFields"></div>
   </section>
 
   <section class="card">
     <h2>Savings</h2>
     <label>Savings balance (high-interest account, term deposit, etc.) <input id="savings" type="number" min="0" step="0.01" data-money inputmode="decimal"></label>
-    <label>Interest rate, before tax (% a year) <input id="rate" type="number" min="0" max="100" step="0.01" inputmode="decimal"></label>
-    <label>Your tax rate on interest (%) <input id="taxRate" type="number" min="0" max="100" step="0.5" inputmode="decimal"></label>
-    <label>Inflation, yearly (% , optional) <input id="inflation" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label>
-    <p class="note">Interest in Australia is taxed as ordinary income at your marginal rate, so enter the rate that applies to you. Leave inflation blank to skip the real-return figure.</p>
-    <div id="savingsResult" class="results"></div>
+    <p class="note">Used to work out how many months of spending your savings cover.</p>
   </section>
 
   <section class="card">
