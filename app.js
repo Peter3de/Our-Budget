@@ -105,11 +105,21 @@ function render() {
   }
   $('alerts').innerHTML = '<h2>Checks</h2>' + alerts.map(([k, t]) => `<div class="alert ${k}">${t}</div>`).join('');
 
+  // Each expense as a share of monthly income (bars are capped at 100%).
+  const pctOf = v => c.income > 0 ? v / c.income * 100 : null;
   const rows = EXPENSES.map(([k, label]) => [label, perMonth(s, k)])
     .filter(r => r[1] > 0)
     .sort((a, b) => b[1] - a[1]);
   $('breakdown').innerHTML = rows.length
-    ? rows.map(([n, v]) => `<div class="bar"><span>${n}</span><progress max="100" value="${(v / c.spend * 100).toFixed(1)}" aria-label="${n}"></progress><strong>${money(v)}</strong></div>`).join('')
+    ? rows.map(([n, v]) => {
+        const p = pctOf(v);
+        const bar = p === null ? 0 : Math.min(p, 100).toFixed(1);
+        const pctText = p === null ? '' : ` (${p.toFixed(1)}%)`;
+        return `<div class="bar"><span>${n}</span><progress max="100" value="${bar}" aria-label="${n}"></progress><strong>${money(v)}${pctText}</strong></div>`;
+      }).join('') +
+      (c.income > 0
+        ? `<p class="note">Total spending is ${(c.spend / c.income * 100).toFixed(1)}% of your monthly income.</p>`
+        : '<p class="note">Enter your income to see each expense as a percentage of it.</p>')
     : '<p class="note">Your biggest spending categories will appear here.</p>';
   save(s);
 }
