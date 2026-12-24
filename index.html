@@ -26,11 +26,56 @@
   <section class="card" id="alerts"></section>
 
   <section class="card">
-    <h2>Income (per month, after tax)</h2>
-    <label>Your take-home pay <input id="income1" type="number" min="0" step="0.01" data-money></label>
-    <label>Partner's take-home pay <input id="income2" type="number" min="0" step="0.01" data-money></label>
-    <label>Rent received from property <input id="rent_in" type="number" min="0" step="0.01" data-money></label>
-    <label>Other income (Centrelink, pensions, side income) <input id="otherIncome" type="number" min="0" step="0.01" data-money></label>
+    <h2>Income (after tax)</h2>
+    <p class="note">Choose how often each amount is paid. Weekly and fortnightly amounts are converted to a monthly average (weekly × 52 ÷ 12, fortnightly × 26 ÷ 12).</p>
+
+    <div class="income-field">
+      <label for="income1">Your take-home pay</label>
+      <div class="pair">
+        <input id="income1" type="number" min="0" step="0.01" data-money inputmode="decimal">
+        <select id="income1Freq" aria-label="Your take-home pay: how often paid">
+          <option value="monthly" selected>Monthly</option>
+          <option value="fortnightly">Fortnightly</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="income-field">
+      <label for="income2">Partner's take-home pay</label>
+      <div class="pair">
+        <input id="income2" type="number" min="0" step="0.01" data-money inputmode="decimal">
+        <select id="income2Freq" aria-label="Partner's take-home pay: how often paid">
+          <option value="monthly" selected>Monthly</option>
+          <option value="fortnightly">Fortnightly</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="income-field">
+      <label for="rent_in">Rent received from property</label>
+      <div class="pair">
+        <input id="rent_in" type="number" min="0" step="0.01" data-money inputmode="decimal">
+        <select id="rent_inFreq" aria-label="Rent received from property: how often received">
+          <option value="monthly" selected>Monthly</option>
+          <option value="fortnightly">Fortnightly</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="income-field">
+      <label for="otherIncome">Other income (Centrelink, pensions, side income)</label>
+      <div class="pair">
+        <input id="otherIncome" type="number" min="0" step="0.01" data-money inputmode="decimal">
+        <select id="otherIncomeFreq" aria-label="Other income: how often received">
+          <option value="monthly" selected>Monthly</option>
+          <option value="fortnightly">Fortnightly</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -41,10 +86,10 @@
 
   <section class="card">
     <h2>Savings</h2>
-    <label>Savings balance (high-interest account, term deposit, etc.) <input id="savings" type="number" min="0" step="0.01" data-money></label>
-    <label>Interest rate, before tax (% a year) <input id="rate" type="number" min="0" max="100" step="0.01"></label>
-    <label>Your tax rate on interest (%) <input id="taxRate" type="number" min="0" max="100" step="0.5"></label>
-    <label>Inflation, yearly (% , optional) <input id="inflation" type="number" min="0" max="100" step="0.1"></label>
+    <label>Savings balance (high-interest account, term deposit, etc.) <input id="savings" type="number" min="0" step="0.01" data-money inputmode="decimal"></label>
+    <label>Interest rate, before tax (% a year) <input id="rate" type="number" min="0" max="100" step="0.01" inputmode="decimal"></label>
+    <label>Your tax rate on interest (%) <input id="taxRate" type="number" min="0" max="100" step="0.5" inputmode="decimal"></label>
+    <label>Inflation, yearly (% , optional) <input id="inflation" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label>
     <p class="note">Interest in Australia is taxed as ordinary income at your marginal rate, so enter the rate that applies to you. Leave inflation blank to skip the real-return figure.</p>
     <div id="savingsResult" class="results"></div>
   </section>

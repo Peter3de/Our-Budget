@@ -17,14 +17,21 @@ const EXPENSES = [
   ['other', 'Other', false]
 ];
 const INCOME = [['income1', 'Your take-home pay'], ['income2', "Partner's take-home pay"], ['rent_in', 'Rent received from a property'], ['otherIncome', 'Other income (pensions, Centrelink, side income)']];
+// Times per month each pay period occurs, on average. Each income field has a matching "<id>Freq" select.
+const PERIODS = { monthly: 1, fortnightly: 26 / 12, weekly: 52 / 12 };
 const SAVINGS = ['savings', 'rate', 'taxRate', 'inflation'];
 const $ = id => document.getElementById(id);
 const num = id => Math.max(0, Number($(id).value) || 0);
 const money = v => (v < 0 ? '−' : '') + new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(Math.abs(v));
 
+// An income amount converted to a monthly figure, using its pay frequency (defaults to monthly).
+function perMonth(s, id) {
+  return (s[id] || 0) * (PERIODS[s[id + 'Freq']] || 1);
+}
+
 // Pure calculation (also used by the tests). s = plain object of inputs.
 function compute(s) {
-  const income = (s.income1 || 0) + (s.income2 || 0) + (s.rent_in || 0) + (s.otherIncome || 0);
+  const income = INCOME.reduce((a, [k]) => a + perMonth(s, k), 0);
   const spend = EXPENSES.reduce((a, [k, , yearly]) => a + (s[k] || 0) / (yearly ? 12 : 1), 0);
   const left = income - spend;
   const savingsRate = income > 0 ? left / income * 100 : null;
@@ -37,7 +44,10 @@ function compute(s) {
 
 function read() {
   const s = {};
-  INCOME.forEach(([id]) => s[id] = num(id));
+  INCOME.forEach(([id]) => {
+    s[id] = num(id);
+    s[id + 'Freq'] = $(id + 'Freq').value;
+  });
   EXPENSES.forEach(([k]) => s[k] = num(k));
   SAVINGS.forEach(id => s[id] = num(id));
   return s;
@@ -72,7 +82,7 @@ function render() {
 
   const rows = EXPENSES.map(([k, label, yearly]) => [label.replace(/ \(yearly\)/, ''), s[k] / (yearly ? 12 : 1)]).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
   $('breakdown').innerHTML = rows.length
-    ? rows.map(([n, v]) => `<div class="bar"><span>${n}</span><progress max="100" value="${(v / c.spend * 100).toFixed(1)}"></progress><strong>${money(v)}</strong></div>`).join('')
+    ? rows.map(([n, v]) => `<div class="bar"><span>${n}</span><progress max="100" value="${(v / c.spend * 100).toFixed(1)}" aria-label="${n}"></progress><strong>${money(v)}</strong></div>`).join('')
     : '<p class="note">Your biggest spending categories will appear here.</p>';
   save(s);
 }
@@ -83,16 +93,23 @@ function load() {
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) {}
   apply(saved || {});
 }
+// Fills the form from saved or restored data. Fields missing from the data are cleared, so a restore replaces everything.
 function apply(data) {
+  data = data || {};
+  const ok = v => typeof v === 'number' && isFinite(v) && v >= 0;
   const ids = [...INCOME.map(x => x[0]), ...EXPENSES.map(x => x[0]), ...SAVINGS];
-  for (const id of ids) if (data && typeof data[id] === 'number' && isFinite(data[id]) && data[id] >= 0) $(id).value = data[id];
+  for (const id of ids) $(id).value = ok(data[id]) ? data[id] : '';
+  for (const [id] of INCOME) {
+    const f = data[id + 'Freq'];
+    $(id + 'Freq').value = Object.prototype.hasOwnProperty.call(PERIODS, f) ? f : 'monthly';
+  }
 }
 
 function buildForm() {
-
   $('expenseFields').innerHTML = EXPENSES.map(([k, label]) =>
-    `<label>${label} <input id="${k}" type="number" min="0" step="0.01" data-money value=""></label>`).join('');
+    `<label>${label} <input id="${k}" type="number" min="0" step="0.01" data-money inputmode="decimal" value=""></label>`).join('');
   document.querySelectorAll('input').forEach(e => e.addEventListener('input', render));
+  document.querySelectorAll('select').forEach(e => e.addEventListener('change', render));
   $('rate').value = ''; $('taxRate').value = ''; $('inflation').value = '';
 }
 

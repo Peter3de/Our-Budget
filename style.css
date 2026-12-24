@@ -1,5 +1,5 @@
-:root{--ink:#16324a;--muted:#5b7085;--card:#fff;--bg:#eaf4f8;--accent:#0b6e8f;--good:#1b7f4b;--warn:#b76e00;--bad:#c0392b}
-@media (prefers-color-scheme:dark){:root{--ink:#e7f1f6;--muted:#a7bccb;--card:#1c2b36;--bg:#111c24;--accent:#4fb3d6}}
+:root{--ink:#16324a;--muted:#4a6073;--card:#fff;--bg:#eaf4f8;--accent:#0b6e8f;--good:#1b7f4b;--warn:#9a5b00;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--ink:#e7f1f6;--muted:#a7bccb;--card:#1c2b36;--bg:#111c24;--accent:#4fb3d6;--good:#58d68d;--warn:#f0a53a;--bad:#ff7b6b}}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 header.top,main,footer.foot{max-width:760px;margin:0 auto;padding:0 14px}
@@ -14,7 +14,11 @@ h2{margin:0 0 10px;font-size:1.1rem;color:var(--accent)}
 .kpi span{display:block;color:var(--muted);font-size:.85rem}
 .kpi strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
 label{display:grid;gap:4px;margin:10px 0;font-size:.95rem}
-input{font:inherit;padding:9px 10px;border:1px solid #9bb0bf;border-radius:9px;background:transparent;color:var(--ink);width:100%}
+input,select{font:inherit;padding:9px 10px;border:1px solid #7f96a6;border-radius:9px;background:transparent;color:var(--ink);width:100%;min-height:42px}
+select option{background:var(--card);color:var(--ink)}
+.income-field{display:grid;gap:4px;margin:10px 0;font-size:.95rem}
+.income-field label{margin:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(7.5rem,9rem);gap:8px}
 .note{color:var(--muted);font-size:.85rem;margin:6px 0 10px}
 .alert{display:flex;gap:8px;padding:8px 10px;border-radius:9px;margin:6px 0;background:#0000000d}
 .alert.warn{color:var(--warn)} .alert.bad{color:var(--bad)} .alert.ok{color:var(--good)}
@@ -26,5 +30,6 @@ input{font:inherit;padding:9px 10px;border:1px solid #9bb0bf;border-radius:9px;b
 button{font:inherit;border:0;border-radius:10px;padding:10px 14px;margin:6px 6px 0 0;cursor:pointer}
 button.primary{background:var(--accent);color:#fff}
 button.secondary{background:#8882;color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .file{margin-top:10px}
 .foot{color:var(--muted);font-size:.8rem;padding-top:14px;padding-bottom:30px}
