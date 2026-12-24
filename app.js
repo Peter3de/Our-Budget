@@ -11,7 +11,9 @@ const EXPENSES = [
   ['groceries', 'Groceries', 'weekly'],
   ['transport', 'Fuel, public transport and tolls', 'weekly'],
   ['car', 'Car registration and servicing', 'quarterly'],
-  ['insurance', 'Insurance: home, contents, car, health', 'monthly'],
+  ['insurance_car', 'Car insurance', 'monthly'],
+  ['insurance_health', 'Health insurance', 'monthly'],
+  ['insurance_home', 'Home and contents insurance', 'monthly'],
   ['school', 'Childcare and school costs', 'yearly'],
   ['health', 'Medical and pharmacy', 'monthly'],
   ['subs', 'Subscriptions (streaming, apps, memberships)', 'monthly'],
@@ -33,7 +35,8 @@ const PERIOD_LABELS = { monthly: 'Monthly', fortnightly: 'Fortnightly', weekly: 
 const EXPENSE_FREQS = ['monthly', 'fortnightly', 'weekly', 'quarterly', 'yearly'];
 
 // Frequencies used by saved data from the previous version, which had no frequency field.
-const LEGACY_FREQ = { insurance: 'yearly', gifts: 'yearly' };
+// The old single "insurance" amount is moved into insurance_home.
+const LEGACY_FREQ = { insurance_home: 'yearly', gifts: 'yearly' };
 
 const DEFAULT_FREQ = {};
 INCOME.forEach(([id]) => DEFAULT_FREQ[id] = 'monthly');
@@ -123,7 +126,13 @@ function load() {
 // legacy = true when the data came from the previous version and has no frequency fields.
 function apply(data, legacy) {
   data = Object.assign({}, data || {});
+  // Older data with a single combined "utilities" amount is moved into Electricity.
   if (typeof data.utilities === 'number' && !('electricity' in data)) data.electricity = data.utilities;
+  // Older data with a single "insurance" amount is moved into Home and contents insurance.
+  if ('insurance' in data && !('insurance_home' in data)) {
+    data.insurance_home = data.insurance;
+    if (data.insuranceFreq) data.insurance_homeFreq = data.insuranceFreq;
+  }
   const ok = v => typeof v === 'number' && isFinite(v) && v >= 0;
   const setAmount = id => { $(id).value = ok(data[id]) ? data[id] : ''; };
   const setFreq = id => {
