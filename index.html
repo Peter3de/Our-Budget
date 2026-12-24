@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f6c">
+<title>Household Budget Australia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Household Budget <small>Australia</small></h1>
+  <p class="sub">Income, spending, what is left over, and your savings. Everything stays in this browser.</p>
+</header>
+
+<main>
+  <section class="card summary" aria-live="polite">
+    <div class="kpi"><span>Monthly income</span><strong id="kIncome">$0</strong></div>
+    <div class="kpi"><span>Monthly spending</span><strong id="kSpend">$0</strong></div>
+    <div class="kpi"><span id="kLeftLabel">Left over each month</span><strong id="kLeft">$0</strong></div>
+    <div class="kpi"><span>Savings rate</span><strong id="kRate">—</strong></div>
+  </section>
+
+  <section class="card" id="alerts"></section>
+
+  <section class="card">
+    <h2>Income (per month, after tax)</h2>
+    <label>Your take-home pay <input id="income1" type="number" min="0" step="0.01" data-money></label>
+    <label>Partner's take-home pay <input id="income2" type="number" min="0" step="0.01" data-money></label>
+    <label>Rent received from property <input id="rent_in" type="number" min="0" step="0.01" data-money></label>
+    <label>Other income (Centrelink, pensions, side income) <input id="otherIncome" type="number" min="0" step="0.01" data-money></label>
+  </section>
+
+  <section class="card">
+    <h2>Spending (per month)</h2>
+    <p class="note">Enter yearly amounts in the rows marked "yearly". They are divided by 12.</p>
+    <div id="expenseFields"></div>
+  </section>
+
+  <section class="card">
+    <h2>Savings</h2>
+    <label>Savings balance (high-interest account, term deposit, etc.) <input id="savings" type="number" min="0" step="0.01" data-money></label>
+    <label>Interest rate, before tax (% a year) <input id="rate" type="number" min="0" max="100" step="0.01"></label>
+    <label>Your tax rate on interest (%) <input id="taxRate" type="number" min="0" max="100" step="0.5"></label>
+    <label>Inflation, yearly (% , optional) <input id="inflation" type="number" min="0" max="100" step="0.1"></label>
+    <p class="note">Interest in Australia is taxed as ordinary income at your marginal rate, so enter the rate that applies to you. Leave inflation blank to skip the real-return figure.</p>
+    <div id="savingsResult" class="results"></div>
+  </section>
+
+  <section class="card">
+    <h2>Where the money goes</h2>
+    <div id="breakdown"></div>
+  </section>
+
+  <section class="card">
+    <h2>Backup</h2>
+    <p class="note">Your numbers are saved in this browser only. Download a backup before you clear your history or change browsers.</p>
+    <button id="backup" class="primary">Download backup</button>
+    <label class="file">Restore a backup <input id="restore" type="file" accept="application/json"></label>
+    <button id="reset" class="secondary">Clear all values</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>This is a personal budgeting tool. It does arithmetic on the figures you enter and gives no financial, tax or legal advice. For tax, check the Australian Taxation Office or a registered tax agent. For superannuation and investments, speak to a licensed financial adviser.</p>
+  <p>Concept and requirements by the project owner. Code written and checked with Claude, an AI assistant made by Anthropic. Not affiliated with or endorsed by Anthropic.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
