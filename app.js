@@ -45,10 +45,14 @@ function compute(s) {
   return { income, spend, left, savingsRate, netRate, interestMonth, coverMonths, real, leftWithInterest: left + interestMonth };
 }
 
-// Removes fields that are no longer used (the rental income row), in case the HTML still contains them.
+// Removes the rental income row (label, amount and dropdown) in case the HTML still contains it.
 function removeOldFields() {
-  const old = $('rent_in');
-  if (old) (old.closest('label') || old).remove();
+  ['rent_in', 'rent_inFreq'].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    const row = el.closest('.income-field') || el.closest('label') || el;
+    row.remove();
+  });
 }
 
 // Creates the Monthly / Fortnightly / Weekly dropdown beside each income field.
